@@ -19,7 +19,10 @@ const families=[
  {label:'手部',words:['搞','換'],color:'blue'}
 ];
 let rh={round:0,found:new Map(),line:'',latest:-1,from:'story',options:[]};
-const radicalCards=REVIEW;
+const moreRadicalFamilies={"10":[{"label":"足部","words":["足","踢"],"color":"lilac"},{"label":"言部","words":["訴","讓"],"color":"blue"},{"label":"人部","words":["信"],"color":"green"},{"label":"子部","words":["孩"],"color":"lilac"},{"label":"玉部","words":["球"],"color":"blue"}],"11":[{"label":"口部","words":["吵","啄"],"color":"lilac"},{"label":"貝部","words":["賣","貴","買"],"color":"blue"},{"label":"隹部","words":["雞","雜","離"],"color":"green"},{"label":"火部","words":["燈"],"color":"lilac"},{"label":"雨部","words":["電"],"color":"blue"}]};
+Object.assign(WORDS,{"足部":["ㄗㄨˊ","ㄅㄨˋ"],"言部":["ㄧㄢˊ","ㄅㄨˋ"],"人部":["ㄖㄣˊ","ㄅㄨˋ"],"子部":["ㄗˇ","ㄅㄨˋ"],"玉部":["ㄩˋ","ㄅㄨˋ"],"口部":["ㄎㄡˇ","ㄅㄨˋ"],"貝部":["ㄅㄟˋ","ㄅㄨˋ"],"隹部":["ㄓㄨㄟ","ㄅㄨˋ"],"火部":["ㄏㄨㄛˇ","ㄅㄨˋ"],"雨部":["ㄩˇ","ㄅㄨˋ"]});
+const activeRadicalFamilies=()=>moreRadicalFamilies[model.course]||families;
+const activeRadicalCards=()=>course().review;
 const RAD_OPTION_COUNT=6;
 function shuffleRadical(list){
  const out=[...list];
@@ -27,6 +30,7 @@ function shuffleRadical(list){
  return out;
 }
 function makeRadicalOptions(){
+ const families=activeRadicalFamilies(),radicalCards=activeRadicalCards();
  const all=radicalCards.map((_,i)=>i);
  const anyAnswer=new Set(families.flatMap(f=>f.words));
  const unused=shuffleRadical(all.filter(i=>!anyAnswer.has(radicalCards[i][0])));
@@ -40,6 +44,7 @@ function makeRadicalOptions(){
 }
 function startRadical(from){rh={round:0,found:new Map(),line:'',latest:-1,from,options:makeRadicalOptions()};}
 function renderRadical(focusIndex){
+ const families=activeRadicalFamilies(),radicalCards=activeRadicalCards();
  const f=families[rh.round];
  const header='<div class="layout v2 rhLayout">'+renderHud();
  if(!f){
@@ -60,6 +65,7 @@ function renderRadical(focusIndex){
  if(focusIndex!==undefined)app.querySelector('[data-act="radWord-'+focusIndex+'"]')?.focus({preventScroll:true});
 }
 function actRadical(a){
+ const families=activeRadicalFamilies(),radicalCards=activeRadicalCards();
  if(a==='radStart'){startRadical(model.mode);model.mode='radical';move();return;}
  if(a==='radBack'){model.mode=rh.from;move();return;}
  if(a==='radReplay'){startRadical(rh.from);move();return;}

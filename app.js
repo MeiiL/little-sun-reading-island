@@ -124,11 +124,11 @@ function chooseCourse(n){
  model.course=n;model.stage=readStage(n);model.mode='story';model.round=0;resetQuest();move();
 }
 function renderHud(){
- if(model.mode==='radical')return '<div class="hud"><div class="bookname">'+annotated('小日光閱讀島')+'</div><div class="hud-actions">'+courseSelector()+ctl(rh.from==='game'?'池塘找字':'回到故事','radBack','subtle')+'</div></div>';
+ if(model.mode==='radical')return '<div class="hud"><div class="bookname">'+annotated(course().title)+'</div><div class="hud-actions">'+courseSelector()+ctl(rh.from==='game'?(model.course==='9'?'池塘找字':'找一找'):'回到故事','radBack','subtle')+'</div></div>';
 
  if(model.mode==='lobby')return '<div class="hud"><div class="bookname">'+annotated('小日光閱讀島')+'</div><div class="hud-actions">'+courseSelector()+ctl('兔子小屋','rabbit','subtle')+'</div></div>';
  const findLabel=model.course==='9'?'池塘找字':'找一找';
- return '<div class="hud"><div class="bookname"><span aria-hidden="true">✦ </span>'+annotated(course().title)+'</div><div class="stepnum" aria-label="'+Math.min(model.stage+1,4)+' / 4">'+[0,1,2,3].map(i=>'<i class="'+(i<model.stage?'filled':i===model.stage?'current':'')+'"></i>').join('')+'</div><div class="hud-actions">'+(courseSelector()+(model.mode==='rabbit'?ctl(rabbitFrom==='lobby'?'回選課':rabbitFrom==='game'?findLabel:'回到故事','rabbitBack','subtle'):ctl('兔子小屋','rabbit','subtle')+ctl(model.mode==='story'?findLabel:'回到冒險','switch','subtle')+(model.course==='9'?'<div class="lessonPracticeNav">'+ctl('部首送回家','radStart','subtle')+ctl(examUI.sentence,'exSentence','subtle')+ctl(examUI.meaning,'exMeaning','subtle')+'</div>':'')))+'</div></div>';
+ return '<div class="hud"><div class="bookname"><span aria-hidden="true">✦ </span>'+annotated(course().title)+'</div><div class="stepnum" aria-label="'+Math.min(model.stage+1,4)+' / 4">'+[0,1,2,3].map(i=>'<i class="'+(i<model.stage?'filled':i===model.stage?'current':'')+'"></i>').join('')+'</div><div class="hud-actions">'+(courseSelector()+(model.mode==='rabbit'?ctl(rabbitFrom==='lobby'?'回選課':rabbitFrom==='game'?findLabel:'回到故事','rabbitBack','subtle'):ctl('兔子小屋','rabbit','subtle')+ctl(model.mode==='story'?findLabel:'回到冒險','switch','subtle')+'<div class="lessonPracticeNav">'+ctl('部首送回家','radStart','subtle')+ctl(examUI.sentence,'exSentence','subtle')+ctl(examUI.meaning,'exMeaning','subtle')+'</div>'))+'</div></div>';
 }
 function render(){
  document.querySelector('.brand').innerHTML='<span aria-hidden="true">☀</span> '+annotated('小日光閱讀島');
@@ -171,7 +171,7 @@ function act(a){
  if(a.startsWith('course-')){chooseCourse(a.slice(7));return;}
  if(model.mode==='radical'){actRadical(a);return;}
  if(model.mode==='exam'){nextExamAction(a);return;}
- if(model.course==='9'&&(model.mode==='story'||model.mode==='game')){
+ if(model.mode==='story'||model.mode==='game'){
   if(a==='radStart'){actRadical(a);return;}
   if(a==='exSentence'||a==='exMeaning'){beginExam(a==='exSentence'?'sentence':'meaning',model.mode);return;}
  }
